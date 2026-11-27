@@ -1,18 +1,25 @@
 # IINA Hybrid Keybindings
 
-A custom **IINA input configuration** designed to combine the best parts of **YouTube's web-player controls, VLC-style keyboard shortcuts, and native macOS conventions**.
+A custom **[IINA](https://iina.io/) input configuration** (`VLCPref.conf`) that blends **YouTube web-player controls, VLC shortcuts (Windows & macOS), and native macOS / IINA conventions** into one fast, consistent, keyboard-first preset.
 
-This preset is built for people who want a fast, consistent, keyboard-first experience when using [IINA](https://iina.io/).
-
-> **Note:** This is an IINA input configuration, not a VLC keymap. VLC does not use this text-based input configuration format.
+> **Note:** This is an IINA / mpv-style input configuration (`VLCPref.conf`), **not** a VLC keymap file. VLC does not use this text-based configuration format.
 
 ---
 
-## Features
+## Keybindings Reference
+
+### Native IINA Features (`#@iina`)
+
+| Key               | Action                             | Notes                                    |
+| ----------------- | ---------------------------------- | ---------------------------------------- |
+| `Ctrl + P`        | Toggle Picture-in-Picture          |                                          |
+| `R`               | Reveal current file in Finder      |                                          |
+| `I`               | Toggle Music Mode                  | Inspired by YouTube's `i` miniplayer     |
+| `Backspace` (`⌫`) | Move current file to Trash         | Unmodified `BS` — deletes playing media! |
+
+---
 
 ### Playback
-
-Familiar playback controls inspired by YouTube and VLC:
 
 | Key     | Action            |
 | ------- | ----------------- |
@@ -24,9 +31,9 @@ Familiar playback controls inspired by YouTube and VLC:
 
 ---
 
-### YouTube-style Seeking
+### Seeking
 
-The preset follows the familiar YouTube seeking model:
+#### YouTube-Style & Fine Seeking
 
 | Key         |    Seek |
 | ----------- | ------: |
@@ -37,88 +44,58 @@ The preset follows the familiar YouTube seeking model:
 | `Shift + ←` |  -3 sec |
 | `Shift + →` |  +3 sec |
 
-This makes switching between IINA and YouTube feel much more natural.
+#### VLC-Style Jump Tiers
 
----
+Both **Windows/Linux VLC shortcuts** and **macOS Command (`⌘`) equivalents** are active side by side:
 
-### VLC-style Jump Tiers
+| Windows / Linux (`Ctrl`/`Alt`) | macOS Equivalent (`⌘`) |    Seek |
+| ------------------------------ | ---------------------- | ------: |
+| `Alt + ←/→`                    | `⌥⌘ + ←/→`             | ±10 sec |
+| `Ctrl + ←/→`                   | `⇧⌘ + ←/→`             | ±60 sec |
+| `Ctrl + Alt + ←/→`             | `⌥⇧⌘ + ←/→`            |  ±5 min |
 
-For larger jumps, modifier keys provide progressively larger seeking intervals:
+> **macOS Tip:** By default, macOS Mission Control captures `Ctrl + ←` and `Ctrl + →` to switch Spaces. Use `⇧⌘ + ←/→` out of the box, or disable Mission Control's space-switching shortcuts in **System Settings → Keyboard → Keyboard Shortcuts → Mission Control**.
 
-| Shortcut           |    Seek |
-| ------------------ | ------: |
-| `Alt + ←/→`        | ±10 sec |
-| `Ctrl + ←/→`       | ±60 sec |
-| `Ctrl + Alt + ←/→` |  ±5 min |
+#### YouTube Percent Seeking
 
-There are also macOS-oriented equivalents using `⌘`:
-
-| Shortcut    |    Seek |
-| ----------- | ------: |
-| `⌥⌘ + ←/→`  | ±10 sec |
-| `⇧⌘ + ←/→`  | ±60 sec |
-| `⇧⌥⌘ + ←/→` |  ±5 min |
-
-This gives you both **Windows/VLC muscle memory** and **Mac-native alternatives**.
-
----
-
-### YouTube Percent Seeking
-
-The number row works exactly like YouTube:
+The number row jumps directly to playback percentages:
 
 ```text
-0 → 0%
-1 → 10%
-2 → 20%
-3 → 30%
-4 → 40%
-5 → 50%
-6 → 60%
-7 → 70%
-8 → 80%
-9 → 90%
+0 → 0%    1 → 10%   2 → 20%   3 → 30%   4 → 40%
+5 → 50%   6 → 60%   7 → 70%   8 → 80%   9 → 90%
 ```
-
-This is especially useful for quickly jumping around long videos.
 
 ---
 
-## Volume Controls
-
-Multiple volume controls are available depending on how precise you want to be.
+### Volume Controls
 
 | Key           | Action      |
 | ------------- | ----------- |
-| `↑`           | Volume +5   |
-| `↓`           | Volume -5   |
-| `Volume Up`   | Volume +2   |
-| `Volume Down` | Volume -2   |
+| `↑`           | Volume +5%  |
+| `↓`           | Volume -5%  |
+| `Volume Up`   | Volume +2%  |
+| `Volume Down` | Volume -2%  |
 | `M`           | Toggle mute |
 | `Mute`        | Toggle mute |
-| `Alt + ⌘ + ↓` | Toggle mute |
-
-The arrow keys provide fast adjustment, while the media-volume keys provide finer control.
+| `⌥⌘ + ↓`      | Toggle mute |
 
 ---
 
-## Playlist & Chapter Controls
+### Playlist & Chapter Controls
 
 | Key        | Action                 |
 | ---------- | ---------------------- |
 | `N`        | Next playlist item     |
 | `P`        | Previous playlist item |
-| `⌘ + →`    | Next                   |
-| `⌘ + ←`    | Previous               |
+| `⌘ + →`    | Next playlist item     |
+| `⌘ + ←`    | Previous playlist item |
 | `⌘ + Z`    | Shuffle playlist       |
-| `Ctrl + D` | Add chapter +1         |
-| `Ctrl + U` | Add chapter -1         |
+| `Ctrl + D` | Next chapter           |
+| `Ctrl + U` | Previous chapter       |
 
 ---
 
-## Frame-by-Frame Playback
-
-Useful for lectures, tutorials, debugging videos, animation analysis, and other frame-sensitive work.
+### Frame-by-Frame Playback
 
 | Key | Action         |
 | --- | -------------- |
@@ -128,9 +105,7 @@ Useful for lectures, tutorials, debugging videos, animation analysis, and other 
 
 ---
 
-## Playback Speed
-
-Quickly adjust playback speed without opening a menu.
+### Playback Speed
 
 | Key     | Action                |
 | ------- | --------------------- |
@@ -138,19 +113,17 @@ Quickly adjust playback speed without opening a menu.
 | `]`     | +0.1×                 |
 | `<`     | -0.25×                |
 | `>`     | +0.25×                |
-| `=`     | Reset to 1×           |
+| `=`     | Reset to 1.0×         |
 | `⌘ + =` | Multiply speed by 1.5 |
 | `⌘ + -` | Multiply speed by 0.5 |
 
-This makes the preset particularly useful for **lectures, tutorials, documentation, and educational videos**.
-
 ---
 
-## Subtitle & Audio Controls
+### Subtitle & Audio Controls
 
 | Key         | Action                     |
 | ----------- | -------------------------- |
-| `V`         | Cycle subtitles            |
+| `V`         | Cycle subtitle tracks      |
 | `B`         | Cycle audio tracks         |
 | `C`         | Toggle subtitle visibility |
 | `Shift + S` | Toggle subtitle visibility |
@@ -159,84 +132,68 @@ This makes the preset particularly useful for **lectures, tutorials, documentati
 | `Shift + G` | Audio delay +0.1s          |
 | `Shift + F` | Audio delay -0.1s          |
 | `D`         | Toggle deinterlacing       |
-| `⌘ + L`     | A-B loop                   |
-| `⌘ + L`     | Toggle infinite loop       |
+| `Shift + ⌘ + L` | Set / clear A-B loop   |
+| `⌘ + L`     | Toggle infinite file loop  |
 
 ---
 
-## Video & Window Controls
+### Video & Window Controls
 
-### Window Scaling
+#### Window Scaling
 
-| Key         |         Scale |
-| ----------- | ------------: |
-| `⌘ + 0`     |          0.5× |
-| `⌘ + 1`     |            1× |
-| `⌘ + 2`     |            2× |
-| `Z`         | Cycle scaling |
-| `Shift + Z` | Reverse cycle |
+| Key         | Action                                  |
+| ----------- | --------------------------------------- |
+| `⌘ + 0`     | Set window scale to 0.5×                |
+| `⌘ + 1`     | Set window scale to 1×                  |
+| `⌘ + 2`     | Set window scale to 2×                  |
+| `Z`         | Cycle scale up (`0.25× → 0.5× → 1× → 2×`)   |
+| `Shift + Z` | Cycle scale down (`2× → 1× → 0.5× → 0.25×`) |
 
-### Aspect Ratio
+#### Aspect Ratio
 
 `A` cycles through:
 
 ```text
-Auto
-16:9
-4:3
-1:1
-16:10
-2.21:1
-2.35:1
-2.39:1
-5:4
+Auto (-1) → 16:9 → 4:3 → 1:1 → 16:10 → 2.21:1 → 2.35:1 → 2.39:1 → 5:4
 ```
 
-### Screenshot
+#### Screenshot
 
-```text
-Alt + ⌘ + S
-```
-
-Take a screenshot without reaching for the mouse.
+| Key      | Action          |
+| -------- | --------------- |
+| `⌥⌘ + S` | Take screenshot |
 
 ---
 
-## Hardware Media Keys
+### Hardware Media Keys
 
-The configuration also maps common media keys:
-
-```text
-Play        → Play / Pause
-Pause       → Pause
-Play/Pause  → Play / Pause
-Stop        → Stop
-Forward     → +60 sec
-Rewind      → -60 sec
-Next        → Next playlist item
-Previous    → Previous playlist item
-Close       → Quit
-Power       → Quit
-```
-
-This means the keyboard's dedicated media controls continue to work naturally.
+| Key           | Action                 |
+| ------------- | ---------------------- |
+| `Play`        | Play / Pause           |
+| `Pause`       | Play / Pause           |
+| `Play/Pause`  | Play / Pause           |
+| `Play Only`   | Unpause                |
+| `Pause Only`  | Pause                  |
+| `Stop`        | Stop playback          |
+| `Forward`     | Seek +60 sec           |
+| `Rewind`      | Seek -60 sec           |
+| `Next`        | Next playlist item     |
+| `Previous`    | Previous playlist item |
+| `Volume Up`   | Volume +2%             |
+| `Volume Down` | Volume -2%             |
+| `Mute`        | Toggle mute            |
+| `Close`       | Quit IINA              |
+| `Power`       | Quit IINA              |
 
 ---
 
-# Why This Preset?
+## Why This Preset?
 
-Most media players force you to choose between different shortcut philosophies.
+Most media players force you to choose between different shortcut philosophies:
 
-For example:
-
-* YouTube has excellent **5-second / 10-second seeking**
-* VLC has useful **large jump intervals**
-* macOS applications often use **Command-based shortcuts**
-* IINA has powerful functionality but its default mappings may not match everyone's muscle memory
-
-This configuration combines them into one system.
-
-### The idea
+* **YouTube** has intuitive `←`/`→` (±5s), `J`/`L` (±10s), and `0–9` percentage seeking
+* **VLC** has multi-tier jump intervals (`±3s`, `±10s`, `±60s`, `±5m`) and `V`/`B`/`S`/`A`/`Z` controls
+* **macOS & IINA** add Command (`⌘`) shortcuts and native features like PiP, Music Mode, and Finder integration
 
 ```text
                   IINA
@@ -245,156 +202,63 @@ This configuration combines them into one system.
        │           │           │
     YouTube       VLC        macOS
        │           │           │
-    ±5 / ±10    ±60 / ±300   ⌘ shortcuts
+    ±5 / ±10    ±60 / ±300   ⌘ + #@iina
        │           │           │
        └───────────┼───────────┘
                    │
-          Hybrid Keybindings
+       Hybrid Keybindings (VLCPref.conf)
 ```
 
 ---
 
-# What Makes It Different?
+## Installation
 
-### 1. YouTube + VLC Instead of Choosing One
+### Option 1: Automated Install Script (Recommended)
 
-You don't have to abandon familiar shortcuts when moving between platforms.
+Run the included installer from the repository root. It validates `VLCPref.conf`, backs up any existing differing config, and copies it into IINA's `input_conf` folder:
 
-YouTube-style:
-
-```text
-← →     ±5 sec
-J / L   ±10 sec
-0–9     percentage seeking
+```bash
+./install.sh --activate
 ```
 
-VLC-style:
+Useful flags:
 
-```text
-Alt + ← →          ±10 sec
-Ctrl + ← →         ±60 sec
-Ctrl + Alt + ← →   ±5 min
-```
+* `./install.sh --dry-run --activate` — preview changes without writing files
+* `./install.sh --link --activate` — symlink `VLCPref.conf` instead of copying (repo edits apply immediately)
+* `./install.sh --status` — check installation status and currently active IINA preset
+* `./install.sh --uninstall` — remove `VLCPref.conf` from IINA's `input_conf` directory
 
----
+Restart IINA after installing or activating the preset.
 
-### 2. Multiple Seeking Granularities
+### Option 2: Manual Installation
 
-The configuration provides several levels of precision:
-
-```text
-±3 sec
-±5 sec
-±10 sec
-±60 sec
-±5 min
-```
-
-This makes it possible to make both tiny corrections and large jumps without opening IINA's interface.
-
----
-
-### 3. Mac + Windows Muscle Memory
-
-Instead of replacing Windows/VLC shortcuts on macOS, this preset keeps them while also providing Command-based alternatives.
-
-You can therefore use whichever shortcut feels natural.
-
----
-
-### 4. Keyboard-First Workflow
-
-The goal is to minimize mouse usage.
-
-Common operations such as:
-
-* playback
-* seeking
-* volume
-* subtitles
-* audio tracks
-* speed
-* fullscreen
-* screenshots
-* playlist navigation
-* frame stepping
-* looping
-* aspect ratio
-* window scaling
-
-can all be performed from the keyboard.
-
----
-
-### 5. Designed Around Real Media Consumption
-
-The mappings aren't just a collection of random shortcuts.
-
-They prioritize operations that are frequently used while watching:
-
-```text
-Watch
- ↓
-Pause
- ↓
-Seek
- ↓
-Fine-tune position
- ↓
-Adjust speed
- ↓
-Adjust subtitles/audio
- ↓
-Resume
-```
-
-The most frequently needed controls therefore have short, memorable keys.
-
----
-
-# Installation
-
-1. Open IINA.
+1. Copy `VLCPref.conf` into IINA's user configuration directory:
+   ```text
+   ~/Library/Application Support/com.colliderli.iina/input_conf/VLCPref.conf
+   ```
 2. Open **IINA → Settings → Key Bindings**.
-3. Import or replace your input configuration with the provided configuration file.
+3. Select **VLCPref** from the key-binding configuration dropdown.
 4. Restart IINA if necessary.
 
-The main configuration file is:
+---
 
-```text
-input.conf
+## Validation & Unit Tests
+
+This repository includes a parser/normalizer validator (`scripts/validate_conf.py`) modeled after IINA's `KeyMapping.swift`, `KeyCodeHelper.swift`, `IINACommand.swift`, and `MPVCommand.swift`, plus a unit test suite (`tests/test_keybindings.py`).
+
+Run the validator and unit tests with Python 3 (stdlib only, no third-party dependencies):
+
+```bash
+python3 scripts/validate_conf.py --summary VLCPref.conf
+python3 -m unittest discover -s tests -v
 ```
 
 ---
 
-# Compatibility
+## Philosophy
 
-Designed for:
-
-* macOS
-* IINA
-* Keyboard-first workflows
-* Users familiar with YouTube controls
-* Users familiar with VLC controls
-
-This configuration is **not intended to be used directly by VLC**.
-
----
-
-# Philosophy
-
-The goal isn't to create the largest possible keymap.
-
-The goal is to make common media-player actions:
-
-**fast, predictable, memorable, and consistent.**
-
-If you already use YouTube, VLC, and macOS regularly, this preset attempts to make IINA feel familiar to all three at once.
-
----
+The goal isn't to create the largest possible keymap — it's to make everyday media controls **fast, predictable, memorable, and consistent** across YouTube, VLC, and macOS.
 
 ## License
 
-Use, modify, and adapt the configuration for your own workflow.
-
-If you improve the mappings, feel free to share your version.
+Use, modify, and adapt `VLCPref.conf` for your own workflow.
